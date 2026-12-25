@@ -24,24 +24,9 @@
 // localStorage mainly uses a key and a string -> JSON.stringify turns a json obj to a string
 // we will be using localStorage because this is mainly a single user application
 
-const job1 = document.querySelector("#job1"); 
-
 const applicationList = document.querySelector("#applications-list");
 
-const job2 = document.querySelector("#job2");
-const job3 = document.querySelector("#job3");
-
-const jobList = [job1, job2, job3];
-
-let jobs = []
-
-for (let i = 0; i < jobList.length; i++){
-    const obj = {"Company" : jobList[i].querySelector(".company").textContent.trim(), 
-                "Role" : jobList[i].querySelector(".role").textContent.trim(),
-                "Status": jobList[i].querySelector(".status").textContent.trim()
-    };
-    jobs.push(obj);
-}
+let jobs = [];
 
 // Restore the saved jobs, or keep the starter jobs already in the HTML.
 const savedJobs = localStorage.getItem("internshipJobs");
