@@ -1,3 +1,5 @@
+// Javascript Review/Notes
+
 // DOM Traversal Methods
 // querySelector(...) - finds first thing matching an ID, classname, or label
 // the document.querySelector(...) searches through the entire page
@@ -12,6 +14,7 @@
 // textContent gets the text inside the element
 
 // Event listeners in javascript
+// Event - an action or occurance that happens in the browser 
 // .addEventListener(eventTag, function_to_call) 
 // some event tags - "click", "keydown", "input", 
 // the function has to take in an event 
@@ -24,16 +27,19 @@
 // localStorage mainly uses a key and a string -> JSON.stringify turns a json obj to a string
 // we will be using localStorage because this is mainly a single user application
 
+// Arrow functions can be a little unintuitive, so I am using regular function declarations
+
 const applicationList = document.querySelector("#applications-list");
 
 let jobs = [];
 
 // Restore the saved jobs, or keep the starter jobs already in the HTML.
+
 const savedJobs = localStorage.getItem("internshipJobs");
 let hasSavedJobs = false;
 if (savedJobs !== null){
     try {
-        const parsedJobs = JSON.parse(savedJobs);
+        const parsedJobs = JSON.parse(savedJobs); // outputs arr/obj *most likely an Array
         if (Array.isArray(parsedJobs)){
             jobs = parsedJobs;
             hasSavedJobs = true;
@@ -43,14 +49,21 @@ if (savedJobs !== null){
     }
 }
 
+// input: None
+// output: None
+// Purpose: adds the key and string of jobs 
+
 function saveJobs(){
     localStorage.setItem("internshipJobs", JSON.stringify(jobs));
 }
 
 applicationList.addEventListener("click", deleteJob);
 
-// input: an event
+// input: an event, 
 // output: N/A
+// finds delete button from the event user clicked -> checks if deletebutton is present -> finds associated row with delete button -> get its other attributes (Company, Role, and Status)
+// -> get the index by findIndex (checks each job from Jobs and see if there are any matches) -> if found (not -1 output) -> remove that item from list, and add array to local storage -> remove it from the browser
+// -> include separator implementation -> after the div element there will be a hr separator element, we will remove that
 
 function deleteJob(event){
     const deleteButton = event.target.closest(".delete"); // starts at html element user clicked and looks upward for the css class .delete
@@ -62,19 +75,15 @@ function deleteJob(event){
     const role = row.querySelector(".role").textContent.trim();
     const status = row.querySelector(".status").textContent.trim();
 
-    // findIndex checks each job and returns the index of the first one whose company, role, and status match the values read from the row
     const jobIndex = jobs.findIndex((job) => 
         job.Company === company && job.Role === role && job.Status === status
     );
     
-
-    // === -1 => no match found, and this condition means if a match was found
     if (jobIndex !== -1){
-        jobs.splice(jobIndex, 1); // removes one item from the jobs array at that index
+        jobs.splice(jobIndex, 1); 
         saveJobs();
     }
 
-    // saves the <hr> line after deleting the job
     const separator = row.nextElementSibling;
     row.remove();
 
@@ -85,33 +94,36 @@ function deleteJob(event){
     }
 }
 
+// Input: Nothing
+// Output: returns a random number from 1 to 100000
+
+const ids = new Set();
+
+function getJobId(){
+    let num = Math.round(10000 * Math.random());
+
+    while(ids.has(num)){
+        num = Math.random(10000 * Math.random());
+    }
+
+    ids.add(num);
+    return num;
+}
 
 
 // outputs arr of jobs json obj
 
-// input: job obj with Company, Role, and Status properties
+// input: job obj with Company, Role, and Status keys
 // Output: result is a new role in the applications list showing the three values
-// undefined return value (e.g. renderJobs(render[0]) takes the first job from arr and display it )
-
-const ids = new Set();
+// gets the applications-list element, creates a new job application (gets all the elements and slaps info from new job to it), and renders it to screen 
+// localStorage component, calls haveSavedJobs(), clears entire ApplicationList DOM, loops through jobs lists and renders the new list 
 
 function renderJobs(job){
-    const list = document.querySelector("#applications-list"); // add it to the html
+    const list = document.querySelector("#applications-list");
     const row = document.createElement("div");
     row.classList.add('jobsDiv');
     
-    let num = Math.round(10000 * Math.random());
-
-    if (ids.size == 0){
-        ids.add(num);
-        row.id = String(num);
-    } else{
-        while(ids.has(num)){
-            num = Math.round(10000 * Math.random());
-        }
-        row.id = String(num);
-        ids.add(num);   
-    }
+    row.id = String(getJobId());
 
     const companyAndRoleDiv = document.createElement("div");
 
@@ -135,8 +147,6 @@ function renderJobs(job){
     deleteButton.textContent = "Delete";
     deleteButton.classList.add('delete');
 
-    row.append(companyAndRoleDiv, status, deleteButton)
-
     statusAndButton.append(status,deleteButton);
 
     const horizontalRule = document.createElement("hr");
@@ -152,24 +162,26 @@ if (hasSavedJobs){
     }
 }
 
-const button = document.getElementById("")
-
-
 const form = document.querySelector("form");
+
+// event.currentTarget - is the <form> where I attached submit listener, this gets the form and reads the Company, Role and Status
+// .elements["Company"] finds the input with name="company"
+// .values reads value user typed and trim() removes spaces from the beginning to the end 
 
 // input - takes in event obj, browser passes it when the form is submitted 
 // output - N/A 
+// first line prevents form refresh upon submission, get company, role and status with some checks with currentTaget.elements
+// defined a new obj using the form outputs and added to job list, render the new application list, and save new list to localStorage, 
+// and finally reseted the form 
+
 function handleSubmit(event){
-    event.preventDefault(); // keeps the page from reloading
+    event.preventDefault(); // keeps the page from reloading after submitting a form
     const company = event.currentTarget.elements["Company"].value.trim();
     const role = event.currentTarget.elements["Role"].value.trim();
     if (company == "" || role == ""){
-        throw new Error("fill in a company or a role");
+        throw new Error("Please fill in a Company or a Role or both!!");
     }
     const status = event.currentTarget.elements["Status"].value.trim();
-    // event.currentTarget - is the <form> where I attached submit listener, this gets the form and reads the Company, Role and Status
-    // .elements["Company"] finds the input with name="company"
-    // .values reads value user typed and trim() removes spaces from the beginning to the end 
 
     const newJob = {
         "Company" : company,
@@ -185,12 +197,15 @@ function handleSubmit(event){
 
 form.addEventListener("submit", handleSubmit); // tells browser when the form is submitted, run the handleSubmit function
 
-// input: a change event
+// input: an event
+// output: N/A
+// gets the selected status event value, init new application-list to render, and based on condition, display the relevant job list else do nothing
+// clear application list since we are rendering a new application-list, and then render the new application list 
 
 function filterHandler(event){
     const selectedStatus = event.target.value;
     let filteredJobs = [];
-
+    
     if (selectedStatus === "all"){
         filteredJobs = jobs;
     } else if (selectedStatus === "Applied"){
