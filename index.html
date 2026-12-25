@@ -1,0 +1,98 @@
+<!DOCTYPE html> 
+<html lang="en-US"> <!-- lang is in english -->
+    <head>
+        <title> Internship Tracker </title>
+        <meta charset="utf-8" /> <!-- Unicode Transformation Format – 8-bit -->
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=1" />  
+        <!--make the site responsive, starting by making the width of the content the width of the screen -->
+        <!-- can also set zoom and scalability -->
+         <script src="app.js" defer></script>
+         <link rel = "stylesheet" href="styles.css">
+    </head>
+    <body>
+        <div style="max-width:600px; margin-inline:auto; padding-inline: 16px; margin-inline:auto; box-sizing: border-box;">
+            <!-- 
+                    box-sizing: border-box -> tells browser to include element padding and border inside its declared width and height
+                    margin-inline: auto -> horizontally centers a block element within its container, centers when extra room
+                    padding-inline: 16px -> adds space between the content and each side of the wrapper 
+                -->
+            <h1 style="text-align:center;"> Brandon's Internship Tracker </h1>
+            <div>
+                <p style="font-size:30px; font-weight: bold;"> Add an application </p>
+                <div>
+                    <form action="" method="">
+                        <div class="jobAppDiv">
+                            <label class="labels" for="Company"> Company </label> 
+                            <input class="inputs" type="text" id="Company" name="Company" placeholder="e.g Acme Robotics" required />
+                        </div> 
+                        <div class="jobAppDiv">
+                            <label class="labels" for="Role"> Role </label> 
+                            <input class="inputs" type="text" id="Role" name="Role" placeholder="e.g Software Engineering Intern" required />
+                        </div>
+                        <div class="jobAppDiv">
+                            <label class="labels" for="Status"> Status </label> 
+                            <select class="inputs" id="Status" name="Status" required >
+                                <option value="Applied" selected> Applied </option>
+                                <option value="Interviewing"> Interviewing </option>
+                                <option value="Offer"> Offer </option>
+                                <option value="Rejected"> Rejected </option>
+                            </select>
+                        </div>
+                        <button type="submit" class="addApplication"> Add Application </button>
+                    </form>
+                </div>
+                <br>
+                <div id="applications-list-header">
+                    <div class="Applicationsheader">
+                        <h1> Applications </h1> 
+                        <div>
+                            <br>
+                            <label class="labels" for="status-filter"> Filter </label>
+                                <select class="inputs" id="status-filter" name="inputs">
+                                    <option value="all"> All Statuses </option>
+                                    <option value="Applied"> Applied </option>
+                                    <option value="Interviewing"> Interviewing </option>
+                                    <option value="Offer"> Offer </option>
+                                    <option value="Rejected"> Rejected </option>
+                                </select>
+                        </div>
+                    </div>
+                    <div id="applications-list">
+                        <div class="jobsDiv" id="job1">
+                            <div>
+                                <p class="company"> Acme Robotics </p>
+                                <p class="role"> Software Engineering Intern </p>
+                            </div>
+                            <div>
+                                <p class="status"> Applied </p>
+                                <button class="delete" onclick=""> Delete </button>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="jobsDiv" id="job2">
+                            <div>
+                                <p class="company"> Northstar Analytics </p>
+                                <p class="role"> Data Engineering Intern </p>
+                            </div>
+                            <div>
+                                <p class="status"> Interviewing </p>
+                                <button class="delete" onclick=""> Delete </button>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="jobsDiv" id="job3">
+                            <div>
+                                <p class="company"> Lakeview Labs </p>
+                                <p class="role"> Frontend intern </p>
+                            </div>
+                            <div>
+                                <p class="status"> Offer </p>
+                                <button class="delete" onclick=""> Delete </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

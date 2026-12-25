@@ -1,0 +1,76 @@
+.jobAppDiv{
+    display:flex; 
+    flex-direction:column
+}
+
+.labels{
+    font-weight:bold; 
+    margin-bottom:8px; 
+    font-size:24px;
+}
+
+.inputs{
+    margin-bottom:16px; 
+    font-size:18px;
+}
+
+.addApplication{
+    margin-top:16px; 
+    background-color:blue; 
+    color:white; 
+    border-radius: 10px; 
+    font-size:18px;
+}
+
+.applicationsHeader{
+    font-weight:bold; 
+    font-size:24px; 
+    align-self:flex-start; 
+    font-size:30px;
+}
+
+.jobsDiv{
+    display:flex; 
+    justify-content:space-between;
+}
+
+.company{
+    font-weight:bold; 
+    font-size:24px;
+}
+
+.role{
+    font-size:18px;
+}
+
+.status{
+    font-size:18px;
+    display:flex;
+    justify-self: right;
+}
+
+.delete{
+    appearance: none;
+    display:flex;
+    justify-content: space-between;
+    justify-self:right;
+    margin-top:16px; 
+    background-color: red;
+    color:white; 
+    border: none;
+    border-radius: 10px; 
+    font-size:18px;
+}
+
+.filter-align{
+    font-weight:bold; 
+    margin-bottom:8px; 
+    font-size:24px;
+    display:flex;
+}
+
+.Applicationsheader{
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+}
